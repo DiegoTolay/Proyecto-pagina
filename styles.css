@@ -1,0 +1,188 @@
+/* Estilos base */
+* { box-sizing: border-box; }
+:root {
+  --bg-blur: rgba(0,0,0,.45);
+  --card: rgba(255,255,255,.12);
+  --text: #f1f5f9;
+  --accent: #00ffd0;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+}
+
+body {
+  background-image: url('cabildo_prueba.png'); /* Cambiá fondo.jpg por tu imagen */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Capa de oscurecimiento para mejorar contraste */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.65));
+  z-index: -1;
+}
+
+/* Encabezado superior - SIN BLUR */
+#encabezado-superior {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.6), transparent);
+}
+#logo {
+  height: 48px;
+  width: auto;
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,.4));
+}
+
+#menu-derecho-wrapper {
+  position: fixed;
+  top: 90px;
+  right: 0;
+  height: auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+
+/* Área que detecta el hover sin perder el foco */
+#menu-toggle-area {
+  width: 25px;
+  height: 200px; /* Ajustá según lo que mida tu menú */
+  cursor: pointer;
+}
+
+/* Menú oculto inicialmente */
+#menu-derecho {
+  position: relative;
+  right: -140px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: right 0.3s ease;
+}
+
+/* Cuando se pasa el mouse por el área o el menú, se muestra */
+#menu-derecho-wrapper:hover #menu-derecho {
+  right: 16px;
+}
+
+/* SOLO LOS 7 BOTONES DEL MENÚ TIENEN BLUR */
+.opcion-btn {
+  border: 1px solid rgba(255,255,255,.25);
+  background: var(--card);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 16px;
+  backdrop-filter: blur(8px); /* SOLO AQUÍ SE MANTIENE EL BLUR */
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.opcion-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.18);
+  border-color: rgba(255,255,255,.4);
+}
+.opcion-btn:active {
+  transform: translateY(0);
+}
+
+/* Acceso admin (flotante) - SIN BLUR */
+#acceso-admin {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  text-decoration: none;
+  font-size: 24px;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.25);
+  padding: 10px 14px;
+  border-radius: 16px;
+}
+
+/* Contenido principal - SIN BLUR */
+#contenido-principal {
+  max-width: 960px;
+  margin: 140px auto 80px;
+  padding: 24px;
+  background: rgba(0,0,0,.35);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.25);
+}
+#contenido-principal h2 {
+  margin-top: 0;
+  font-size: 32px;
+  letter-spacing: .3px;
+}
+#contenido-principal p {
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  #menu-derecho {
+    position: fixed;
+    right: 12px;
+    top: auto;
+    bottom: 90px;
+  }
+  #contenido-principal {
+    margin: 120px 12px 100px;
+  }
+}
+
+/* Botón hamburguesa (solo visible en móviles) - SIN BLUR */
+#menu-toggle-btn {
+  display: none;
+  position: absolute;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.15);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 12px;
+  font-size: 24px;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 20;
+}
+
+@media (max-width: 900px) {
+  #menu-toggle-btn {
+    display: block;
+  }
+
+  /* Menú derecho en móviles - SIN BLUR */
+  #menu-derecho {
+    position: fixed;
+    top: 70px;
+    right: -200px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    border-radius: 16px 0 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: right 0.3s ease;
+  }
+
+  #menu-derecho.show {
+    right: 10px;
+  }
+
+  /* Desactivar el hover en móviles */
+  #menu-derecho-wrapper:hover #menu-derecho {
+    right: -200px;
+  }
+}
